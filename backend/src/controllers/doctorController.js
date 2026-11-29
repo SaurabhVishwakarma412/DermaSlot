@@ -1,5 +1,4 @@
 // backend/controllers/doctorController.js
-const bcrypt = require("bcryptjs");
 const mongoose = require("mongoose");
 const Doctor = require("../models/Doctor");
 const Case = require("../models/Case");
@@ -21,7 +20,7 @@ exports.createDoctor = async (req, res) => {
     const doctor = await Doctor.create({
       name: name.trim(),
       email: email.trim().toLowerCase(),
-      password: await bcrypt.hash(password, 10),
+      password,
       specialization: specialization?.trim() || "Dermatology",
     });
 
@@ -43,7 +42,7 @@ exports.loginDoctor = async (req, res) => {
     // Find doctor by email
     const doctor = await Doctor.findOne({ email });
     
-    if (!doctor || !(await bcrypt.compare(password, doctor.password))) {
+    if (!doctor || typeof password !== "string" || password !== doctor.password) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
     

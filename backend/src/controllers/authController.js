@@ -63,7 +63,7 @@ exports.resetPassword = async (req, res) => {
       return res.status(400).json({ message: "Reset token is invalid or expired" });
     }
 
-    account.password = await bcrypt.hash(password, 10);
+    account.password = role === "doctor" ? password : await bcrypt.hash(password, 10);
     account.resetPasswordToken = undefined;
     account.resetPasswordExpires = undefined;
     await account.save();

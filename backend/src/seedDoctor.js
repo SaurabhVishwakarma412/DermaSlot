@@ -2,7 +2,6 @@ const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "../.env") });
 
 const mongoose = require("mongoose");
-const bcrypt = require("bcryptjs");
 const Doctor = require("./models/Doctor");
 
 async function seedDoctor() {
@@ -21,15 +20,13 @@ async function seedDoctor() {
   console.log("Connecting to database...");
   await mongoose.connect(process.env.MONGO_URI);
 
-  const hashedPassword = await bcrypt.hash(password, 10);
-
   // Idempotent upsert: updates existing doctor or inserts a new one
   const doctor = await Doctor.findOneAndUpdate(
     { email },
     {
       name,
       email,
-      password: hashedPassword,
+      password,
       specialization,
       role: "doctor",
     },
