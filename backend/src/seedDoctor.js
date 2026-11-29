@@ -10,7 +10,7 @@ async function seedDoctor() {
   // or environment variables: DOCTOR_NAME, DOCTOR_EMAIL, DOCTOR_PASSWORD, DOCTOR_SPECIALIZATION
   const args = process.argv.slice(2);
   const name = args[0] || process.env.DOCTOR_NAME || "Dr. Saurabh Sharma";
-  const email = (args[1] || process.env.DOCTOR_EMAIL || "doctor@dermaslot.com").trim().toLowerCase();
+  const email = (args[1] || process.env.DOCTOR_EMAIL || "saurabh@gmail.com").trim().toLowerCase();
   const password = args[2] || process.env.DOCTOR_PASSWORD || "12345678";
   const specialization = args[3] || process.env.DOCTOR_SPECIALIZATION || "Pediatric Dermatology";
 
@@ -33,7 +33,9 @@ async function seedDoctor() {
       specialization,
       role: "doctor",
     },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
+    { upsert: true, new: true, setDefaultsOnInsert: true
+      
+     }
   );
 
   console.log("\n Doctor ready in MongoDB Atlas:");
