@@ -24,7 +24,7 @@ pipeline {
                 }
             }
         }
-
+    
         stage('Frontend Test') {
             steps {
                 dir('frontend') {

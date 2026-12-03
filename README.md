@@ -123,18 +123,6 @@ devops-derma/
 - Doctor → Login → JWT Created → Access Dashboard → Review Cases
 - Admin → Login → JWT Created → Admin Dashboard → Register doctor accounts
 
-### Admin setup
-
-Admin accounts are not publicly registered. Add these variables to `backend/.env`, then run `npm run seed:admin` from the `backend` directory:
-
-```env
-ADMIN_NAME=Platform Admin
-ADMIN_EMAIL=saurabhkv412@gmail.com
-ADMIN_PASSWORD=12345678
-```
-
-The admin can sign in at `/admin/login` and create doctor accounts from `/admin/dashboard`. The doctor creation API (`POST /api/doctors`) requires an admin JWT.
-
 
 ---
 
@@ -229,19 +217,6 @@ This project is licensed under the **MIT License**.
 **Saurabh Vishwakarma**  
 B.Tech CSE • Lovely Professional University  
 📧 Email: saurabhkv412@gmail.com
-🌐 LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7408114263015292928/
-
-## 👤 Author
-**Aviral  Chaurasia**  
-B.Tech CSE • Lovely Professional University
-📧 Email: aviralchaurasia175@gmail.com
-🌐 LinkedIn: https://www.linkedin.com/in/aviralchaurasia05/
-
-## 👤 Author
-**Aditya Khot**  
-B.Tech CSE • Lovely Professional University  
-📧 Email: khot.aditya7618@gmail.com
-🌐 LinkedIn: https://www.linkedin.com/feed/update/urn:li:activity:7408558428039680000/
 
 ---
 
